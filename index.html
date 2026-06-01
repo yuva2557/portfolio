@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuvashree J — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0d0d0f;
+    --surface: #161618;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0ede8;
+    --muted: #888885;
+    --accent: #c8b89a;
+    --accent2: #7fa89e;
+    --card-bg: #141416;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(13,13,15,0.88); backdrop-filter: blur(14px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--accent); letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 4rem; max-width: 960px; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--accent2); }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-desc { font-size: 1.05rem; color: var(--muted); max-width: 520px; line-height: 1.85; margin-bottom: 2rem; font-weight: 300; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+
+  /* BADGES STRIP */
+  .badges-strip { overflow: hidden; position: relative; padding: 0.5rem 0; }
+  .badges-label {
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .badges-label::before { content: ''; display: inline-block; width: 1.5rem; height: 1px; background: var(--accent2); }
+  .track-wrapper { position: relative; overflow: hidden; }
+  .track-wrapper::before, .track-wrapper::after {
+    content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none;
+  }
+  .track-wrapper::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+  .track-wrapper::after  { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+  .track { display: flex; gap: 0.65rem; width: max-content; animation: scroll-left 28s linear infinite; }
+  .track:hover { animation-play-state: paused; }
+  .track2 { animation-direction: reverse; animation-duration: 22s; margin-top: 0.65rem; }
+  @keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.45rem 1rem; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 400; white-space: nowrap;
+    border: 0.5px solid rgba(255,255,255,0.09);
+    background: #161618; color: var(--accent);
+    transition: border-color 0.2s, color 0.2s; cursor: default; letter-spacing: 0.01em;
+  }
+  .badge:hover { border-color: rgba(200,184,154,0.35); color: #e0d4be; }
+  .badge.teal { color: var(--accent2); border-color: rgba(127,168,158,0.18); }
+  .badge.teal:hover { border-color: rgba(127,168,158,0.45); color: #9fc8be; }
+  .badge i { font-size: 14px; opacity: 0.8; }
+
+  /* SHARED */
+  .divider { height: 0.5px; background: var(--border); max-width: 960px; margin: 0 auto; }
+  section { padding: 5rem 3rem; max-width: 960px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 3rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 0.5px; background: var(--border); }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.5rem; border-radius: 999px;
+    font-size: 0.85rem; font-family: 'DM Sans', sans-serif; font-weight: 500;
+    text-decoration: none; cursor: pointer; transition: all 0.2s;
+    letter-spacing: 0.02em; border: none;
+  }
+  .btn-primary { background: var(--accent); color: #0d0d0f; }
+  .btn-primary:hover { background: #d9cbb2; }
+  .btn-ghost { background: transparent; color: var(--text); border: 0.5px solid var(--border); }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; line-height: 1.2; margin-bottom: 1.25rem; }
+  .about-text p { color: var(--muted); line-height: 1.85; font-size: 0.95rem; font-weight: 300; margin-bottom: 1rem; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--accent); display: block; margin-bottom: 0.25rem; }
+  .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .project-card {
+    background: var(--card-bg); border: 0.5px solid var(--border);
+    border-radius: 16px; padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: opacity 0.2s;
+  }
+  .project-card:hover { border-color: rgba(200,184,154,0.25); transform: translateY(-3px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(200,184,154,0.1);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem; color: var(--accent); font-size: 1.2rem;
+  }
+  .project-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.6rem; color: var(--text); }
+  .project-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem; font-weight: 300; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-size: 0.72rem; padding: 0.25rem 0.65rem; border-radius: 999px;
+    background: rgba(255,255,255,0.05); color: var(--muted);
+    border: 0.5px solid var(--border); letter-spacing: 0.03em;
+  }
+
+  /* SKILLS */
+  .skills-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .skill-group { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .skill-group-title {
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .skill-list li { font-size: 0.88rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; font-weight: 300; }
+  .skill-list li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; }
+
+  /* ACHIEVEMENTS */
+  .achievements-list { display: flex; flex-direction: column; gap: 1rem; }
+  .achievement-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: var(--card-bg); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .achievement-item:hover { border-color: rgba(200,184,154,0.2); }
+  .achievement-icon { color: var(--accent); font-size: 1.2rem; margin-top: 2px; flex-shrink: 0; }
+  .achievement-item h4 { font-size: 0.92rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .achievement-item p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* CONTACT */
+  .contact-box { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 20px; padding: 3rem; text-align: center; }
+  .contact-box h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1rem; }
+  .contact-box p { color: var(--muted); font-size: 0.95rem; font-weight: 300; margin-bottom: 2rem; line-height: 1.7; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.65rem 1.25rem; border-radius: 999px;
+    border: 0.5px solid var(--border); color: var(--muted);
+    text-decoration: none; font-size: 0.85rem; transition: all 0.2s; background: transparent;
+  }
+  .contact-link:hover { color: var(--text); border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+  footer { text-align: center; padding: 2rem 3rem; color: var(--muted); font-size: 0.78rem; border-top: 0.5px solid var(--border); letter-spacing: 0.04em; }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-container { grid-template-columns: 1fr; }
+    .contact-box { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Yuvashree J</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Available for internships · 2025</div>
+  <h1>Building things<br>for the <em>web</em> &amp;<br>beyond</h1>
+  <p class="hero-desc">
+    B.Tech Information Technology student at K. Ramakrishnan College of Engineering, specialising in web development with a minor in AI &amp; Data Science.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#projects"><i class="ti ti-code"></i> View projects</a>
+    <a class="btn btn-ghost" href="#contact"><i class="ti ti-mail"></i> Get in touch</a>
+  </div>
+
+  <!-- FLOATING BADGES STRIP -->
+  <div class="badges-strip">
+    <div class="badges-label">Technical skills</div>
+    <div class="track-wrapper">
+      <div class="track" id="row1"></div>
+    </div>
+    <div class="track-wrapper">
+      <div class="track track2" id="row2"></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About me</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Curious builder, early in the journey</h2>
+      <p>I'm a first-year IT student who learns best by building. From CGPA trackers to offline-first note apps, I ship real projects to understand real problems.</p>
+      <p>Pursuing a minor in AI &amp; Data Science to connect the dots between data and product. Also conversational in Japanese — useful for collaborating across cultures.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><span class="stat-number">2+</span><span class="stat-label">Projects shipped</span></div>
+      <div class="stat-card"><span class="stat-number">7.5</span><span class="stat-label">CGPA (IT + AI/DS)</span></div>
+      <div class="stat-card"><span class="stat-number">2028</span><span class="stat-label">Graduation year</span></div>
+      <div class="stat-card"><span class="stat-number">日本語</span><span class="stat-label">Conversational Japanese</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-icon"><i class="ti ti-chart-line"></i></div>
+      <h3>GPA Tracker &amp; Study Planner</h3>
+      <p>Web app to calculate, track, and visualise CGPA across semesters with interactive charts, plus a study planner for managing subjects, schedules, and exam timelines.</p>
+      <div class="tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Charts</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon"><i class="ti ti-notes"></i></div>
+      <h3>Smart Notes Organiser</h3>
+      <p>Fully browser-based notes app with IndexedDB for offline-first persistent storage — no backend required. Features tag filtering, full-text search, and complete local data privacy.</p>
+      <div class="tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">IndexedDB</span>
+      </div>
+    </div>
+    <div class="project-card" style="grid-column: 1 / -1; background: rgba(200,184,154,0.03);">
+      <div class="project-icon" style="background: rgba(127,168,158,0.12); color: var(--accent2);"><i class="ti ti-sparkles"></i></div>
+      <h3>More projects coming soon</h3>
+      <p>Currently exploring backend development with Node.js and building AI-powered tools as part of my minor coursework. Watch this space.</p>
+      <div class="tags">
+        <span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">AI / ML</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <div class="skills-container">
+    <div class="skill-group">
+      <div class="skill-group-title"><i class="ti ti-code"></i> Languages</div>
+      <ul class="skill-list">
+        <li>Java</li><li>Python</li><li>C</li><li>JavaScript</li><li>HTML &amp; CSS</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><i class="ti ti-tool"></i> Tools &amp; concepts</div>
+      <ul class="skill-list">
+        <li>Web app development</li><li>IndexedDB / offline-first</li><li>Data structures</li><li>Problem solving</li><li>Responsive design</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><i class="ti ti-user"></i> Soft skills</div>
+      <ul class="skill-list">
+        <li>Leadership (hackathons)</li><li>Team collaboration</li><li>Communication</li><li>Adaptability</li><li>Japanese (conversational)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">Achievements</div>
+  <div class="achievements-list">
+    <div class="achievement-item">
+      <i class="ti ti-trophy achievement-icon"></i>
+      <div>
+        <h4>Inter-collegiate hackathon participant</h4>
+        <p>Demonstrated leadership in team-based technical problem solving across multiple inter-collegiate hackathons.</p>
+      </div>
+    </div>
+    <div class="achievement-item">
+      <i class="ti ti-rocket achievement-icon"></i>
+      <div>
+        <h4>Self-directed project development</h4>
+        <p>Independently developed and deployed web applications beyond coursework — driven by curiosity and a desire to solve real problems.</p>
+      </div>
+    </div>
+    <div class="achievement-item">
+      <i class="ti ti-brain achievement-icon"></i>
+      <div>
+        <h4>Minor in AI &amp; Data Science</h4>
+        <p>Pursuing an additional minor alongside core IT curriculum to broaden expertise in machine learning and data-driven thinking.</p>
+      </div>
+    </div>
+    <div class="achievement-item">
+      <i class="ti ti-language achievement-icon"></i>
+      <div>
+        <h4>Conversational Japanese</h4>
+        <p>Achieved conversational proficiency in Japanese, opening doors to international collaboration and cross-cultural communication.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box">
+    <h2>Let's work together</h2>
+    <p>Open to internships, collaborations, and interesting conversations.<br>The best way to reach me is by email.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:yuvashreej.05@gmail.com"><i class="ti ti-mail"></i> yuvashreej.05@gmail.com</a>
+      <a class="contact-link" href="https://linkedin.com/in/yuvashreei0510" target="_blank"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+      <a class="contact-link" href="tel:+916385488607"><i class="ti ti-phone"></i> +91 63854 88607</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Yuvashree J · B.Tech Information Technology · Trichy, Tamil Nadu</footer>
+
+<script>
+const row1Skills = [
+  { icon: 'ti-brand-javascript', label: 'JavaScript', cls: '' },
+  { icon: 'ti-brand-html5',      label: 'HTML5',       cls: 'teal' },
+  { icon: 'ti-brand-css3',       label: 'CSS3',        cls: '' },
+  { icon: 'ti-database',         label: 'IndexedDB',   cls: 'teal' },
+  { icon: 'ti-brand-python',     label: 'Python',      cls: '' },
+  { icon: 'ti-code',             label: 'Java',        cls: 'teal' },
+  { icon: 'ti-chart-line',       label: 'Data viz',    cls: '' },
+  { icon: 'ti-device-mobile',    label: 'Responsive design', cls: 'teal' },
+];
+const row2Skills = [
+  { icon: 'ti-brain',            label: 'AI & Data Science', cls: 'teal' },
+  { icon: 'ti-device-desktop',   label: 'Web apps',    cls: '' },
+  { icon: 'ti-puzzle',           label: 'Problem solving', cls: 'teal' },
+  { icon: 'ti-terminal',         label: 'C',           cls: '' },
+  { icon: 'ti-users',            label: 'Teamwork',    cls: 'teal' },
+  { icon: 'ti-language',         label: 'Japanese',    cls: '' },
+  { icon: 'ti-trophy',           label: 'Hackathons',  cls: 'teal' },
+  { icon: 'ti-layout-grid',      label: 'DSA',         cls: '' },
+];
+function buildTrack(el, skills) {
+  const doubled = [...skills, ...skills];
+  el.innerHTML = doubled.map(s =>
+    `<span class="badge ${s.cls}"><i class="ti ${s.icon}" aria-hidden="true"></i>${s.label}</span>`
+  ).join('');
+}
+buildTrack(document.getElementById('row1'), row1Skills);
+buildTrack(document.getElementById('row2'), row2Skills);
+</script>
+</body>
+</html>
